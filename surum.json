@@ -1,7 +1,7 @@
 {
-  "surum": "0.7.0",
-  "notlar": "- Program artık kendini güncelliyor: açılışta ve 6 saatte bir yeni sürüm var mı diye bakar.\n- Siteleri yeni PHP sürümüne taşıma (ör. 8.1 -> 8.4): kontrol, eklenti ve ayar kopyalama, açılmayan site otomatik geri alınır.\n- Ctrl+C / Ctrl+V Windows panosuyla çalışıyor; metin kutularında sağ tık menüsü.\n- Yapay zekâ asistanı (Venice.ai).",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.7.0.exe",
-  "boyut": 5129078,
-  "sha256": "a5f9c759ea7f3a4b8c219ff62bb9761443dc1152e04649f23f613abd488242bd"
+  "surum": "0.7.1",
+  "notlar": "- Yapay zekâ asistanı artık her komutun çıktısını, komut biter bitmez görüyor (diğer önerilen komutların bitmesini beklemiyor).\n- Asistan, Komut çalıştır sekmesinde kendi yazdığın komutların çıktılarını da görüyor.\n- Asistanın gördüğü komutlarda \"yapay zekâ gördü\" yazıyor.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.7.1.exe",
+  "boyut": 5127569,
+  "sha256": "ab6e2f9efc46a03715f29d6ca1fcd2632fcbea49cbe4873a40bcad959b7cc9fb"
 }
