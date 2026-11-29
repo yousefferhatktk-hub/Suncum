@@ -1,7 +1,7 @@
 {
-  "surum": "0.7.1",
-  "notlar": "- Yapay zekâ asistanı artık her komutun çıktısını, komut biter bitmez görüyor (diğer önerilen komutların bitmesini beklemiyor).\n- Asistan, Komut çalıştır sekmesinde kendi yazdığın komutların çıktılarını da görüyor.\n- Asistanın gördüğü komutlarda \"yapay zekâ gördü\" yazıyor.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.7.1.exe",
-  "boyut": 5127569,
-  "sha256": "ab6e2f9efc46a03715f29d6ca1fcd2632fcbea49cbe4873a40bcad959b7cc9fb"
+  "surum": "0.8.0",
+  "notlar": "- Yapay zekâ asistanı artık Google Gemini ile çalışıyor (Venice.ai seçenek olarak duruyor). Ayarlar'dan sağlayıcı ve model seçilir.\n- Gemini yoğun olduğunda kendisi tekrar deniyor; olmazsa \"Tekrar dene\" düğmesi çıkıyor.\n- Asistan düşünürken kaç saniyedir beklediği görünüyor.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.0.exe",
+  "boyut": 5131807,
+  "sha256": "30a3afed8fe0ffbb80dab6fb717f7a0beb2932b0c88284f909051bedf27ac3c4"
 }
