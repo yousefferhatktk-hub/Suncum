@@ -1,7 +1,7 @@
 {
-  "surum": "0.8.0",
-  "notlar": "- Yapay zekâ asistanı artık Google Gemini ile çalışıyor (Venice.ai seçenek olarak duruyor). Ayarlar'dan sağlayıcı ve model seçilir.\n- Gemini yoğun olduğunda kendisi tekrar deniyor; olmazsa \"Tekrar dene\" düğmesi çıkıyor.\n- Asistan düşünürken kaç saniyedir beklediği görünüyor.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.8.0.exe",
-  "boyut": 5131807,
-  "sha256": "30a3afed8fe0ffbb80dab6fb717f7a0beb2932b0c88284f909051bedf27ac3c4"
+  "surum": "0.8.1",
+  "notlar": "- Yapay zekâ asistanı artık Google Gemini ile çalışıyor (Venice.ai seçenek olarak duruyor). Ayarlar'dan sağlayıcı ve model seçilir.\n- Gemini yoğun olduğunda kendisi tekrar deniyor ve 5 dakikaya kadar bekliyor; olmazsa \"Tekrar dene\" düğmesi çıkıyor.\n- Asistan düşünürken kaç saniyedir beklediği görünüyor.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.1.exe",
+  "boyut": 5132230,
+  "sha256": "0970960100ff6a9de3efbc45fed8cbbaa18b01ecae73540699c4cb7aa8f6a241"
 }
