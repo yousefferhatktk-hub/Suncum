@@ -1,7 +1,7 @@
 {
-  "surum": "0.8.1",
-  "notlar": "- Yapay zekâ asistanı artık Google Gemini ile çalışıyor (Venice.ai seçenek olarak duruyor). Ayarlar'dan sağlayıcı ve model seçilir.\n- Gemini yoğun olduğunda kendisi tekrar deniyor ve 5 dakikaya kadar bekliyor; olmazsa \"Tekrar dene\" düğmesi çıkıyor.\n- Asistan düşünürken kaç saniyedir beklediği görünüyor.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.8.1.exe",
-  "boyut": 5132230,
-  "sha256": "0970960100ff6a9de3efbc45fed8cbbaa18b01ecae73540699c4cb7aa8f6a241"
+  "surum": "0.8.2",
+  "notlar": "- Kurulum düzeltildi: program açıkken kurulum dosyayı yazamıyor ve hata veriyordu. Artık kurulum açık Sunucu Paneli'ni kendisi kapatıyor.\n- Programın içinden güncelleme artık kesin çalışıyor (program tamamen kapanıyor).\n- Yapay zekâ asistanı Google Gemini ile çalışıyor (Venice.ai seçenek).",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.2.exe",
+  "boyut": 5125737,
+  "sha256": "e78e9cfab3b7512038854a745e3224be84533cf6251eaaf34ef815d73adfd024"
 }
