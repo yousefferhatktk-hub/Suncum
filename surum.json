@@ -1,7 +1,7 @@
 {
-  "surum": "0.8.4",
-  "notlar": "Seçili Gemini modeli yoğunsa (503/zaman aşımı) yapay zekâ asistanı otomatik olarak hafif bir modele (gemini-flash-lite-latest, 3.5/3.1 flash-lite) geçer; cevabı hangi modelin verdiği gösterilir.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.8.4.exe",
-  "boyut": 5140463,
-  "sha256": "9ff0dae808f65afbbb93e1d4d6a7d0d90ab2f0ea1620f3caa55aa35de903a229"
+  "surum": "0.8.5",
+  "notlar": "Yapay zekâ asistanı artık varsayılan olarak hızlı gemini-3.5-flash-lite modelini kullanıyor. Seçili model 25 saniyede cevap vermezse ya da yoğun/kota hatası verirse hemen hafif modele geçilir.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.5.exe",
+  "boyut": 5140889,
+  "sha256": "3a0d7affa61d787daaa6b4d45033694b388cd183063fa3ac6ac443311258564e"
 }
