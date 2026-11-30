@@ -1,7 +1,7 @@
 {
-  "surum": "0.8.3",
-  "notlar": "- Gemini modeli ücretsiz API planında yoksa hata artık açıkça söylüyor ve hangi modeli seçmen gerektiğini yazıyor.\n- Kurulum açık Sunucu Paneli'ni kendisi kapatıyor (0.8.2).",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.8.3.exe",
-  "boyut": 5125042,
-  "sha256": "4ce4be02850af8e47ffe1837a2054137d96d3d0eb10bc4ac827897a76cd38c70"
+  "surum": "0.8.4",
+  "notlar": "Seçili Gemini modeli yoğunsa (503/zaman aşımı) yapay zekâ asistanı otomatik olarak hafif bir modele (gemini-flash-lite-latest, 3.5/3.1 flash-lite) geçer; cevabı hangi modelin verdiği gösterilir.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.4.exe",
+  "boyut": 5140463,
+  "sha256": "9ff0dae808f65afbbb93e1d4d6a7d0d90ab2f0ea1620f3caa55aa35de903a229"
 }
