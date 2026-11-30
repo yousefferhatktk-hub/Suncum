@@ -1,7 +1,7 @@
 {
-  "surum": "0.8.2",
-  "notlar": "- Kurulum düzeltildi: program açıkken kurulum dosyayı yazamıyor ve hata veriyordu. Artık kurulum açık Sunucu Paneli'ni kendisi kapatıyor.\n- Programın içinden güncelleme artık kesin çalışıyor (program tamamen kapanıyor).\n- Yapay zekâ asistanı Google Gemini ile çalışıyor (Venice.ai seçenek).",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.8.2.exe",
-  "boyut": 5125737,
-  "sha256": "e78e9cfab3b7512038854a745e3224be84533cf6251eaaf34ef815d73adfd024"
+  "surum": "0.8.3",
+  "notlar": "- Gemini modeli ücretsiz API planında yoksa hata artık açıkça söylüyor ve hangi modeli seçmen gerektiğini yazıyor.\n- Kurulum açık Sunucu Paneli'ni kendisi kapatıyor (0.8.2).",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.8.3.exe",
+  "boyut": 5125042,
+  "sha256": "4ce4be02850af8e47ffe1837a2054137d96d3d0eb10bc4ac827897a76cd38c70"
 }
