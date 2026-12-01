@@ -1,8 +1,12 @@
 {
-  "surum": "0.13.0",
-  "notlar": "Yeni: Android uygulaması. Telefondan yönetim sekmesindeki QR kodla telefona indir; sorun olunca bildirim gelir. Mobil paneli kurduysan aynı sekmede 'Güncelle'ye bas.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.13.0.exe",
-  "boyut": 5306860,
-  "sha256": "57126875fb063034c109dd29b5720cda0507b32205831044bac50c3915755a92",
-  "android": {"surum": "1.0.0", "dosya": "surumler/SunucuPaneli-Android.apk", "sha256": "606e8e5aab9f9c661317be2fc8c81a951051e9b576fcf81c4e9e07acee9a0591"}
+  "surum": "0.14.0",
+  "notlar": "Telefonu tek tuşla bağlama: Telefondan yönetim > \"Telefonu bağla\" düğmesine basın, çıkan QR kodu telefon kamerasıyla okutun. Alan adı, e-posta, şifre gerekmez (adres sunucunun IP'sinden otomatik). SSL için e-posta artık zorunlu değil. Android uygulaması 1.1.0: QR'dan otomatik bağlanır.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.14.0.exe",
+  "boyut": 5313352,
+  "sha256": "68d4ff61f91582cf9d667ed5ad058ba6557590efd06895e4c441eb0da3475418",
+  "android": {
+    "surum": "1.1.0",
+    "dosya": "surumler/SunucuPaneli-Android.apk",
+    "sha256": "519ee7a7352028f16e1ee7306962f8bfa8dace2071205947bff954aeccf17da6"
+  }
 }
