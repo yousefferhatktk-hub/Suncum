@@ -93,15 +93,15 @@ public class Api {
         c.setRequestProperty("X-SP", "1");
         c.setRequestProperty("Accept", "application/json");
         if (!token.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + token);
-        if (body != null) {
-            c.setRequestMethod("POST");
-            c.setDoOutput(true);
-            c.setRequestProperty("Content-Type", "application/json");
-            byte[] data = body.toString().getBytes(StandardCharsets.UTF_8);
-            try (OutputStream o = c.getOutputStream()) { o.write(data); }
-        }
         int code;
         try {
+            if (body != null) {
+                c.setRequestMethod("POST");
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "application/json");
+                byte[] data = body.toString().getBytes(StandardCharsets.UTF_8);
+                try (OutputStream o = c.getOutputStream()) { o.write(data); }
+            }
             code = c.getResponseCode();
         } catch (javax.net.ssl.SSLException e) {
             throw new Exception("Güvenli bağlantı kurulamadı (SSL). Sunucuda mobil panelin SSL'i alınmış olmalı.");
@@ -109,6 +109,8 @@ public class Api {
             throw new Exception("Sunucu adresi bulunamadı. İnternet bağlantınızı ve adresi kontrol edin.");
         } catch (java.net.SocketTimeoutException e) {
             throw new Exception("Sunucu cevap vermedi (zaman aşımı).");
+        } catch (java.net.ConnectException e) {
+            throw new Exception("Sunucuya bağlanılamadı. Bilgisayardaki programda \"Telefonu bağla\" ile mobil panelin kurulu olduğundan emin olun.");
         }
         InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
         String text = "";
