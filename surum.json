@@ -1,7 +1,8 @@
 {
-  "surum": "0.12.0",
-  "notlar": "Yeni: Telefondan yönetim. Sunucuya mobil panel kurulur; telefonun tarayıcısından https://panel.alanadin ile şifre + doğrulama koduyla girip siteleri, servisleri, Docker'ı ve yedekleri görebilir, yeniden başlatma ve yedek alma yapabilirsin.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.12.0.exe",
-  "boyut": 5289949,
-  "sha256": "b7574a87a1df89288b15cf4dcf6d770376a4f5a8e7a278f2c96632bb578dfadd"
+  "surum": "0.13.0",
+  "notlar": "Yeni: Android uygulaması. Telefondan yönetim sekmesindeki QR kodla telefona indir; sorun olunca bildirim gelir. Mobil paneli kurduysan aynı sekmede 'Güncelle'ye bas.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.13.0.exe",
+  "boyut": 5306860,
+  "sha256": "57126875fb063034c109dd29b5720cda0507b32205831044bac50c3915755a92",
+  "android": {"surum": "1.0.0", "dosya": "surumler/SunucuPaneli-Android.apk", "sha256": "606e8e5aab9f9c661317be2fc8c81a951051e9b576fcf81c4e9e07acee9a0591"}
 }
