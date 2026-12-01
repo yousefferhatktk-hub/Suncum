@@ -118,6 +118,8 @@ public class MainActivity extends Activity {
         b.setPadding(dp(14), 0, dp(14), 0);
         b.setMinHeight(dp(40));
         b.setMinimumHeight(dp(40));
+        b.setMinWidth(0);
+        b.setMinimumWidth(dp(44));
         b.setStateListAnimator(null);
         return b;
     }
@@ -192,6 +194,7 @@ public class MainActivity extends Activity {
         e.setBackground(round(cCard, cLine, 10));
         e.setPadding(dp(14), dp(12), dp(14), dp(12));
         e.setInputType(type == InputType.TYPE_TEXT_VARIATION_PASSWORD ? InputType.TYPE_CLASS_TEXT | type : type == InputType.TYPE_TEXT_VARIATION_URI ? InputType.TYPE_CLASS_TEXT | type : type);
+        e.setTypeface(Typeface.DEFAULT);
         return e;
     }
 
