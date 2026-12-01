@@ -1,7 +1,7 @@
 {
-  "surum": "0.9.0",
-  "notlar": "Yapay zekâ asistanına Claude (Anthropic) eklendi. Ayarlar > Yapay zekâ bağlantısı'ndan Claude'u seçip kendi API anahtarınızı yapıştırın (varsayılan model claude-opus-5-5).",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.9.0.exe",
-  "boyut": 5143432,
-  "sha256": "7a8fc04d2a94dbff02143a486ffa27b8e74bbb9571b9e7a7704f9fd31cf3f893"
+  "surum": "0.10.0",
+  "notlar": "Tek tıkla WordPress kurulumu (Siteler > Yeni site > WordPress kur) ve uzak yedek (Yedekler > Uzak yedek: Google Drive, S3 ya da başka bir sunucu).",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.10.0.exe",
+  "boyut": 5187207,
+  "sha256": "ea65dde8e57fbd10418ed86bc562faca6f5a87d8705449875a7e8b183d53cfde"
 }
