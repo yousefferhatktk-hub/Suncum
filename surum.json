@@ -1,7 +1,7 @@
 {
-  "surum": "0.10.0",
-  "notlar": "Tek tıkla WordPress kurulumu (Siteler > Yeni site > WordPress kur) ve uzak yedek (Yedekler > Uzak yedek: Google Drive, S3 ya da başka bir sunucu).",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.10.0.exe",
-  "boyut": 5187207,
-  "sha256": "ea65dde8e57fbd10418ed86bc562faca6f5a87d8705449875a7e8b183d53cfde"
+  "surum": "0.11.0",
+  "notlar": "Yeni: Telegram uyarıları (site çökerse, servis durursa, disk dolarsa telefonuna mesaj gelir) ve Docker yönetimi (kurulum, konteynerler, imajlar, yeni konteyner çalıştırma). Önceki sürümde: WordPress kurulumu ve uzak yedek.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.11.0.exe",
+  "boyut": 5252082,
+  "sha256": "6c1853284507afa3a60c25f00a09f425a278c5bf763a1139e3bebfb85f64947d"
 }
