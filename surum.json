@@ -1,7 +1,7 @@
 {
-  "surum": "0.11.0",
-  "notlar": "Yeni: Telegram uyarıları (site çökerse, servis durursa, disk dolarsa telefonuna mesaj gelir) ve Docker yönetimi (kurulum, konteynerler, imajlar, yeni konteyner çalıştırma). Önceki sürümde: WordPress kurulumu ve uzak yedek.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.11.0.exe",
-  "boyut": 5252082,
-  "sha256": "6c1853284507afa3a60c25f00a09f425a278c5bf763a1139e3bebfb85f64947d"
+  "surum": "0.12.0",
+  "notlar": "Yeni: Telefondan yönetim. Sunucuya mobil panel kurulur; telefonun tarayıcısından https://panel.alanadin ile şifre + doğrulama koduyla girip siteleri, servisleri, Docker'ı ve yedekleri görebilir, yeniden başlatma ve yedek alma yapabilirsin.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.12.0.exe",
+  "boyut": 5289949,
+  "sha256": "b7574a87a1df89288b15cf4dcf6d770376a4f5a8e7a278f2c96632bb578dfadd"
 }
