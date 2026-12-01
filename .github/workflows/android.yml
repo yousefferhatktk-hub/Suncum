@@ -1,0 +1,36 @@
+# Android uygulamasını (android/) derler; imzasız APK'yı android-cikti/ klasörüne commit eder.
+# İmza anahtarı GitHub'da tutulmaz; APK ayrıca imzalanıp surumler/ altına konur.
+name: Android APK
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+      - name: Derle
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Commit
+        run: |
+          mkdir -p android-cikti
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk android-cikti/SunucuPaneli-imzasiz.apk
+          echo "${GITHUB_SHA}" > android-cikti/kaynak-commit.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android-cikti
+          git commit -m "Android: imzasız APK (${GITHUB_SHA::7})" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
