@@ -1,5 +1,5 @@
-# Android uygulamasını (android/) derler; imzasız APK'yı android-cikti/ klasörüne commit eder.
-# İmza anahtarı GitHub'da tutulmaz; APK ayrıca imzalanıp surumler/ altına konur.
+# Android uygulamasını (android/) derler, emülatörde dener; imzasız APK'yı ve test sonuçlarını
+# android-cikti/ klasörüne commit eder. İmza anahtarı GitHub'da tutulmaz; APK ayrıca imzalanıp surumler/ altına konur.
 name: Android APK
 on:
   push:
@@ -23,14 +23,29 @@ jobs:
       - name: Derle
         working-directory: android
         run: gradle assembleRelease --no-daemon --stacktrace
-      - name: Commit
+      - name: APK'yı ayır
         run: |
           mkdir -p android-cikti
           cp android/app/build/outputs/apk/release/app-release-unsigned.apk android-cikti/SunucuPaneli-imzasiz.apk
           echo "${GITHUB_SHA}" > android-cikti/kaynak-commit.txt
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emülatörde dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash android/ci/emulator-test.sh
+      - name: Commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add android-cikti
-          git commit -m "Android: imzasız APK (${GITHUB_SHA::7})" || exit 0
+          git commit -m "Android: imzasız APK ve test (${GITHUB_SHA::7})" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

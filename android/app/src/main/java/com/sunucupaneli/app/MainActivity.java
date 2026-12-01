@@ -36,7 +36,12 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private Api api;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private boolean dark, loading;
+    private boolean dark, loading, demo;
+    private static final String SAMPLE = "{\"readonly\":false,\"status\":{\"host\":\"sunucum\",\"load\":[\"0.42\",\"0.30\",\"0.25\"],\"cores\":\"4\",\"mem_total\":\"7900\",\"mem_free\":\"3100\",\"disk_pct\":\"63\",\"uptime\":\"1234567\",\"updates\":\"12\",\"security\":\"3\",\"reboot\":false},"
+            + "\"sites\":[{\"name\":\"ornek.com\",\"code\":\"200\",\"ms\":84,\"ssl\":true,\"cert_days\":\"61\"},{\"name\":\"blog.ornek.com\",\"code\":\"502\",\"ms\":12,\"ssl\":true,\"cert_days\":\"9\"}],"
+            + "\"services\":[{\"name\":\"nginx\",\"active\":\"active\",\"restartable\":true},{\"name\":\"php8.4-fpm\",\"active\":\"failed\",\"restartable\":true},{\"name\":\"mariadb\",\"active\":\"active\",\"restartable\":true}],"
+            + "\"docker\":[{\"name\":\"uptime-kuma\",\"image\":\"louislam/uptime-kuma:1\",\"state\":\"running\",\"status\":\"Up 3 days\"}],"
+            + "\"backups\":{\"schedule\":true,\"remote\":true,\"running\":false,\"count\":14,\"latest\":[{\"name\":\"ornek.com-20261201-033000.tar.gz\",\"size\":48211000,\"time\":1796095800}]}}";
     private int cBg, cCard, cFg, cMute, cLine, cOk, cBad, cWarn, cAcc;
     private LinearLayout content;
     private Button refresh;
@@ -47,13 +52,20 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         api = new Api(this);
         colors();
+        // Örnek veriyle ekran (test ve ekran görüntüsü için): adb shell am start -n ... --ez ornek true
+        if (getIntent().getBooleanExtra("ornek", false)) {
+            demo = true;
+            showMain();
+            try { render(new JSONObject(SAMPLE)); } catch (Exception e) { throw new RuntimeException(e); }
+            return;
+        }
         if (api.loggedIn()) showMain(); else showLogin(null);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (api.loggedIn() && content != null) load();
+        if (!demo && api.loggedIn() && content != null) load();
     }
 
     @Override
@@ -236,7 +248,7 @@ public class MainActivity extends Activity {
     }
 
     private void load() {
-        if (loading || content == null) return;
+        if (demo || loading || content == null) return;
         loading = true;
         refresh.setEnabled(false);
         refresh.setText("...");
