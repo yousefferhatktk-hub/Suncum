@@ -59,7 +59,57 @@ public class MainActivity extends Activity {
             try { render(new JSONObject(SAMPLE)); } catch (Exception e) { throw new RuntimeException(e); }
             return;
         }
+        if (handleLink(getIntent())) return;
         if (api.loggedIn()) showMain(); else showLogin(null);
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleLink(intent);
+    }
+
+    /** sunucupaneli://baglan?s=adres&t=kod (bilgisayardaki QR kod) ile gelindiyse bağlanır */
+    private boolean handleLink(android.content.Intent intent) {
+        android.net.Uri u = intent == null ? null : intent.getData();
+        if (u == null || !"sunucupaneli".equals(u.getScheme()) || !"baglan".equals(u.getHost())) return false;
+        String s = u.getQueryParameter("s"), t = u.getQueryParameter("t");
+        intent.setData(null);
+        if (s == null || t == null || s.isEmpty() || t.isEmpty()) {
+            showLogin("QR kod eksik okundu; tekrar okutun");
+            return true;
+        }
+        ui.removeCallbacks(auto);
+        content = null;
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setGravity(Gravity.CENTER);
+        l.setBackgroundColor(cBg);
+        l.setPadding(dp(24), dp(24), dp(24), dp(24));
+        l.addView(new ProgressBar(this));
+        l.addView(text("Sunucuya bağlanıyor...", 18, cFg, true), lp(-2, -2, 16));
+        l.addView(text(s, 14, cMute, false), lp(-2, -2, 4));
+        setContentView(l);
+        new Thread(() -> {
+            try {
+                api.pair(s, t);
+                ui.post(() -> {
+                    Toast.makeText(this, "Telefon bağlandı", Toast.LENGTH_SHORT).show();
+                    askNotifications();
+                    CheckJob.schedule(this);
+                    showMain();
+                });
+            } catch (Exception e) {
+                ui.post(() -> {
+                    if (api.loggedIn()) {
+                        Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+                        showMain();
+                    } else showLogin(e.getMessage());
+                });
+            }
+        }).start();
+        return true;
     }
 
     @Override
@@ -143,19 +193,36 @@ public class MainActivity extends Activity {
         l.setPadding(dp(24), dp(48), dp(24), dp(24));
         sv.addView(l);
         l.addView(text("Sunucu Paneli", 28, cFg, true));
-        TextView sub = text("Masaüstü programında Telefondan yönetim sekmesinden kurduğunuz adresi, şifreyi ve doğrulama uygulamasındaki kodu girin.", 14, cMute, false);
-        l.addView(sub, lp(-1, -2, 8));
+        TextView err = text(error == null ? "" : error, 14, cBad, false);
+        if (error != null) l.addView(err, lp(-1, -2, 12));
+        LinearLayout how = new LinearLayout(this);
+        how.setOrientation(LinearLayout.VERTICAL);
+        how.setBackground(round(cCard, cLine, 14));
+        how.setPadding(dp(16), dp(14), dp(16), dp(16));
+        how.addView(text("Telefonu bağlamak için", 17, cFg, true));
+        how.addView(text("1. Bilgisayarda Sunucu Paneli programını açın.", 15, cFg, false), lp(-1, -2, 10));
+        how.addView(text("2. Telefondan yönetim sekmesinde \"Telefonu bağla\" düğmesine basın.", 15, cFg, false), lp(-1, -2, 6));
+        how.addView(text("3. Ekrandaki QR kodu telefonun kamerasıyla okutun ve \"Uygulamada aç\" deyin.", 15, cFg, false), lp(-1, -2, 6));
+        how.addView(text("Başka bir şey girmenize gerek yok.", 14, cMute, false), lp(-1, -2, 10));
+        l.addView(how, lp(-1, -2, 20));
+        Button manual = button("Şifreyle giriş (gelişmiş)", false);
+        l.addView(manual, lp(-1, dp(44), 24));
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setVisibility(View.GONE);
+        l.addView(form, lp(-1, -2, 0));
+        manual.setOnClickListener(v -> { form.setVisibility(View.VISIBLE); manual.setVisibility(View.GONE); });
+        form.addView(text("Masaüstünde elle kurulumda belirlediğiniz adres, şifre ve doğrulama kodu.", 14, cMute, false), lp(-1, -2, 8));
         EditText server = field("Sunucu adresi (ör. panel.ornek.com)", InputType.TYPE_TEXT_VARIATION_URI);
         server.setText(api.server().replace("https://", ""));
         EditText pw = field("Şifre", InputType.TYPE_TEXT_VARIATION_PASSWORD);
         EditText code = field("Doğrulama kodu (6 hane)", InputType.TYPE_CLASS_NUMBER);
-        l.addView(server, lp(-1, -2, 24));
-        l.addView(pw, lp(-1, -2, 12));
-        l.addView(code, lp(-1, -2, 12));
-        TextView err = text(error == null ? "" : error, 14, cBad, false);
+        form.addView(server, lp(-1, -2, 16));
+        form.addView(pw, lp(-1, -2, 12));
+        form.addView(code, lp(-1, -2, 12));
         Button go = button("Giriş", true);
-        l.addView(go, lp(-1, dp(48), 20));
-        l.addView(err, lp(-1, -2, 12));
+        form.addView(go, lp(-1, dp(48), 20));
+        if (error == null) form.addView(err, lp(-1, -2, 12));
         go.setOnClickListener(v -> {
             String s = server.getText().toString(), p = pw.getText().toString(), c = code.getText().toString();
             if (s.trim().isEmpty() || p.isEmpty() || c.trim().length() != 6) {

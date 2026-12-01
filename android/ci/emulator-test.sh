@@ -15,6 +15,10 @@ adb exec-out screencap -p > $OUT/test-giris.png
 adb shell am force-stop com.sunucupaneli.app
 adb shell am start -W -n $P --ez ornek true; sleep 6
 adb exec-out screencap -p > $OUT/test-ana.png
+# QR bağlantısı (deep link): geçersiz sunucu -> giriş ekranında hata görünmeli, çökmemeli
+adb shell am force-stop com.sunucupaneli.app
+adb shell am start -W -a android.intent.action.VIEW -d "'sunucupaneli://baglan?s=gecersiz.invalid&t=abcdefghijklmnop'"; sleep 10
+adb exec-out screencap -p > $OUT/test-qr-baglan.png
 adb shell "cmd uimode night yes"; sleep 2
 adb shell am force-stop com.sunucupaneli.app
 adb shell am start -W -n $P --ez ornek true; sleep 6

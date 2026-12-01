@@ -29,13 +29,34 @@ public class Api {
     public boolean loggedIn() { return !server().isEmpty() && !token().isEmpty(); }
     public SharedPreferences prefs() { return prefs; }
 
-    /** "panel.ornek.com" -> "https://panel.ornek.com" */
+    /** "panel.ornek.com" -> "https://panel.ornek.com"; çıplak IP -> 1-2-3-4.sslip.io (SSL IP'ye verilmez) */
     public static String normalize(String s) {
         s = s.trim();
-        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
         if (s.startsWith("http://")) s = s.substring(7);
-        if (!s.startsWith("https://")) s = "https://" + s;
-        return s;
+        if (s.startsWith("https://")) s = s.substring(8);
+        int slash = s.indexOf('/');
+        if (slash >= 0) s = s.substring(0, slash);
+        if (s.matches("\\d{1,3}(\\.\\d{1,3}){3}")) s = s.replace('.', '-') + ".sslip.io";
+        return "https://" + s.toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** Bilgisayardaki QR koddan gelen tek kullanımlık kodla bağlanır */
+    public void pair(String server, String code) throws Exception {
+        String base = normalize(server);
+        JSONObject b = new JSONObject();
+        b.put("code", code.trim());
+        b.put("device", android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL);
+        JSONObject r;
+        try {
+            r = request(base, "/api/pair", b, "");
+        } catch (Exception e) {
+            String m = String.valueOf(e.getMessage());
+            if (m.equals("Bulunamadı") || m.contains("(HTTP 404)")) throw new Exception("Sunucudaki mobil panel eski. Bilgisayardaki programı güncelleyip \"Telefonu bağla\"ya tekrar basın");
+            throw e;
+        }
+        String t = r.optString("token", "");
+        if (t.isEmpty()) throw new Exception("Bağlanılamadı");
+        prefs.edit().putString("server", base).putString("token", t).remove("problems").apply();
     }
 
     public void login(String server, String password, String code) throws Exception {
