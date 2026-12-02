@@ -19,6 +19,12 @@ adb exec-out screencap -p > $OUT/test-ana.png
 adb shell am force-stop com.sunucupaneli.app
 adb shell am start -W -a android.intent.action.VIEW -d "'sunucupaneli://baglan?s=gecersiz.invalid&t=abcdefghijklmnop'"; sleep 10
 adb exec-out screencap -p > $OUT/test-qr-baglan.png
+# Yönetim ekranları (örnek veriyle; sunucu yok)
+for f in siteler dosyalar sohbet; do
+  adb shell am force-stop com.sunucupaneli.app
+  adb shell am start -W -n $P --es panel64 "$(base64 -w0 $GITHUB_WORKSPACE/android/ci/ornek/$f.json)"; sleep 5
+  adb exec-out screencap -p > $OUT/test-panel-$f.png
+done
 adb shell "cmd uimode night yes"; sleep 2
 adb shell am force-stop com.sunucupaneli.app
 adb shell am start -W -n $P --ez ornek true; sleep 6

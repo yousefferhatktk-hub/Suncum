@@ -33,16 +33,16 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-public class MainActivity extends Activity {
+public class MainActivity extends Base {
     private Api api;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private boolean dark, loading, demo;
+    private boolean loading, demo;
+    private JSONArray screens;
     private static final String SAMPLE = "{\"readonly\":false,\"status\":{\"host\":\"sunucum\",\"load\":[\"0.42\",\"0.30\",\"0.25\"],\"cores\":\"4\",\"mem_total\":\"7900\",\"mem_free\":\"3100\",\"disk_pct\":\"63\",\"uptime\":\"1234567\",\"updates\":\"12\",\"security\":\"3\",\"reboot\":false},"
             + "\"sites\":[{\"name\":\"ornek.com\",\"code\":\"200\",\"ms\":84,\"ssl\":true,\"cert_days\":\"61\"},{\"name\":\"blog.ornek.com\",\"code\":\"502\",\"ms\":12,\"ssl\":true,\"cert_days\":\"9\"}],"
             + "\"services\":[{\"name\":\"nginx\",\"active\":\"active\",\"restartable\":true},{\"name\":\"php8.4-fpm\",\"active\":\"failed\",\"restartable\":true},{\"name\":\"mariadb\",\"active\":\"active\",\"restartable\":true}],"
             + "\"docker\":[{\"name\":\"uptime-kuma\",\"image\":\"louislam/uptime-kuma:1\",\"state\":\"running\",\"status\":\"Up 3 days\"}],"
             + "\"backups\":{\"schedule\":true,\"remote\":true,\"running\":false,\"count\":14,\"latest\":[{\"name\":\"ornek.com-20261201-033000.tar.gz\",\"size\":48211000,\"time\":1796095800}]}}";
-    private int cBg, cCard, cFg, cMute, cLine, cOk, cBad, cWarn, cAcc;
     private LinearLayout content;
     private Button refresh;
     private final Runnable auto = () -> { if (api.loggedIn()) load(); };
@@ -57,6 +57,15 @@ public class MainActivity extends Activity {
             demo = true;
             showMain();
             try { render(new JSONObject(SAMPLE)); } catch (Exception e) { throw new RuntimeException(e); }
+            return;
+        }
+        // Test: yönetim ekranını örnek veriyle aç (--es panel64 <base64 json>)
+        String p64 = getIntent().getStringExtra("panel64");
+        if (p64 != null) {
+            android.content.Intent in = new android.content.Intent(this, PanelActivity.class);
+            in.putExtra("ornek", new String(android.util.Base64.decode(p64, android.util.Base64.DEFAULT), java.nio.charset.StandardCharsets.UTF_8));
+            startActivity(in);
+            finish();
             return;
         }
         if (handleLink(getIntent())) return;
@@ -122,62 +131,6 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         ui.removeCallbacks(auto);
-    }
-
-    private void colors() {
-        dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        cBg = dark ? 0xFF0F172A : 0xFFF1F5F9;
-        cCard = dark ? 0xFF1E293B : 0xFFFFFFFF;
-        cFg = dark ? 0xFFE2E8F0 : 0xFF0F172A;
-        cMute = dark ? 0xFF94A3B8 : 0xFF64748B;
-        cLine = dark ? 0xFF334155 : 0xFFE2E8F0;
-        cOk = dark ? 0xFF22C55E : 0xFF16A34A;
-        cBad = dark ? 0xFFF87171 : 0xFFDC2626;
-        cWarn = dark ? 0xFFFBBF24 : 0xFFD97706;
-        cAcc = dark ? 0xFF60A5FA : 0xFF2563EB;
-    }
-
-    private int dp(float v) {
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
-    }
-
-    private TextView text(String s, float size, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        return t;
-    }
-
-    private GradientDrawable round(int fill, int stroke, float r) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(fill);
-        g.setCornerRadius(dp(r));
-        if (stroke != 0) g.setStroke(dp(1), stroke);
-        return g;
-    }
-
-    private Button button(String label, boolean primary) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextSize(14);
-        b.setTextColor(primary ? Color.WHITE : cFg);
-        b.setBackground(round(primary ? cAcc : cCard, primary ? 0 : cLine, 10));
-        b.setPadding(dp(14), 0, dp(14), 0);
-        b.setMinHeight(dp(40));
-        b.setMinimumHeight(dp(40));
-        b.setMinWidth(0);
-        b.setMinimumWidth(dp(44));
-        b.setStateListAnimator(null);
-        return b;
-    }
-
-    private LinearLayout.LayoutParams lp(int w, int h, int top) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
-        p.topMargin = dp(top);
-        return p;
     }
 
     // ---- Giriş ----
@@ -252,19 +205,6 @@ public class MainActivity extends Activity {
         setContentView(sv);
     }
 
-    private EditText field(String hint, int type) {
-        EditText e = new EditText(this);
-        e.setHint(hint);
-        e.setSingleLine(true);
-        e.setTextColor(cFg);
-        e.setHintTextColor(cMute);
-        e.setBackground(round(cCard, cLine, 10));
-        e.setPadding(dp(14), dp(12), dp(14), dp(12));
-        e.setInputType(type == InputType.TYPE_TEXT_VARIATION_PASSWORD ? InputType.TYPE_CLASS_TEXT | type : type == InputType.TYPE_TEXT_VARIATION_URI ? InputType.TYPE_CLASS_TEXT | type : type);
-        e.setTypeface(Typeface.DEFAULT);
-        return e;
-    }
-
     private void askNotifications() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -327,6 +267,9 @@ public class MainActivity extends Activity {
             try {
                 JSONObject d = api.all();
                 CheckJob.compareAndNotify(this, api, d, false);
+                if (d.optBoolean("ajan") && screens == null) {
+                    try { screens = api.screens().optJSONArray("ekranlar"); } catch (Exception ignored) {}
+                }
                 ui.post(() -> {
                     loading = false;
                     refresh.setEnabled(true);
@@ -352,6 +295,49 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /** Yönetim ekranları: 3 sütunlu kutular */
+    private void grid(JSONArray list) {
+        LinearLayout rowL = null;
+        for (int i = 0; i < list.length(); i++) {
+            JSONObject x = list.optJSONObject(i);
+            if (i % 3 == 0) {
+                rowL = new LinearLayout(this);
+                content.addView(rowL, lp(-1, -2, 8));
+            }
+            LinearLayout tile = new LinearLayout(this);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(Gravity.CENTER);
+            tile.setBackground(round(cCard, cLine, 14));
+            tile.setPadding(dp(6), dp(12), dp(6), dp(10));
+            TextView ic = text(x.optString("simge"), 24, cFg, false);
+            ic.setGravity(Gravity.CENTER);
+            tile.addView(ic);
+            TextView t = text(x.optString("baslik"), 12, cFg, false);
+            t.setGravity(Gravity.CENTER);
+            t.setMaxLines(2);
+            tile.addView(t, lp(-1, -2, 4));
+            String id = x.optString("id"), title = x.optString("baslik");
+            tile.setOnClickListener(v -> {
+                if (demo) return;
+                android.content.Intent in = new android.content.Intent(this, PanelActivity.class);
+                in.putExtra("ekran", id);
+                in.putExtra("args", "{}");
+                in.putExtra("baslik", title);
+                startActivity(in);
+            });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(92), 1);
+            if (i % 3 != 0) p.leftMargin = dp(8);
+            rowL.addView(tile, p);
+        }
+        if (rowL != null) {
+            for (int k = list.length() % 3; k != 0 && k < 3; k++) {
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(92), 1);
+                p.leftMargin = dp(8);
+                rowL.addView(new View(this), p);
+            }
+        }
+    }
+
     private void heading(String s) {
         TextView t = text(s.toUpperCase(new Locale("tr")), 12, cMute, true);
         t.setLetterSpacing(0.05f);
@@ -365,12 +351,6 @@ public class MainActivity extends Activity {
         c.setPadding(dp(14), dp(4), dp(14), dp(4));
         content.addView(c, lp(-1, -2, 8));
         return c;
-    }
-
-    private View dot(int color) {
-        View v = new View(this);
-        v.setBackground(round(color, 0, 5));
-        return v;
     }
 
     /** Kart içi satır: renkli nokta, başlık, alt yazı, isteğe bağlı düğme */
@@ -484,7 +464,7 @@ public class MainActivity extends Activity {
             heading("Dikkat");
             LinearLayout c = card();
             c.setBackground(round(cCard, cWarn, 14));
-            if (sec > 0) row(c, cWarn, sec + " güvenlik güncellemesi bekliyor", "Masaüstü programından yapın", null);
+            if (sec > 0) row(c, cWarn, sec + " güvenlik güncellemesi bekliyor", screens != null ? "Yönetim > Güncellemeler'den yapabilirsiniz" : "Masaüstü programından yapın", null);
             if (s.optBoolean("reboot")) row(c, cWarn, "Yeniden başlatma gerekiyor", "Güncellemelerin tamamlanması için", null);
         }
 
@@ -495,6 +475,15 @@ public class MainActivity extends Activity {
         JSONArray load = s.optJSONArray("load");
         statRow(stat("İşlemci yükü", load != null ? load.optString(0) : "-", s.optString("cores") + " çekirdek", -1), stat("Bellek", "%" + mem, null, mem));
         statRow(stat("Disk", "%" + disk, null, disk), stat("Açık kalma", duration(s.optString("uptime")), s.optString("updates") + " güncelleme", -1));
+
+        heading("Yönetim");
+        if (screens != null && screens.length() > 0) grid(screens);
+        else if (demo) {
+            try { grid(new JSONArray("[{\"id\":\"siteler\",\"baslik\":\"Siteler\",\"simge\":\"🌐\"},{\"id\":\"dosyalar\",\"baslik\":\"Dosyalar\",\"simge\":\"📁\"},{\"id\":\"komut\",\"baslik\":\"Komut çalıştır\",\"simge\":\"⌨️\"},{\"id\":\"asistan\",\"baslik\":\"Yapay zekâ asistanı\",\"simge\":\"🤖\"},{\"id\":\"yedek\",\"baslik\":\"Yedekler\",\"simge\":\"💾\"},{\"id\":\"docker\",\"baslik\":\"Docker\",\"simge\":\"🐳\"}]")); } catch (Exception ignored) {}
+        } else {
+            LinearLayout yc = card();
+            row(yc, cWarn, "Tam yönetim kapalı", "Bilgisayardaki programda Telefondan yönetim > Güncelle'ye basın (ya da \"Telefonu bağla\"). Sonra burada siteler, dosyalar, komut, asistan ve diğer her şey görünür.", null);
+        }
 
         heading("Siteler");
         LinearLayout c = card();

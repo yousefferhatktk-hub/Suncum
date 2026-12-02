@@ -86,10 +86,37 @@ public class Api {
         return request(server(), "/api/action", b, token()).optString("message", "Tamam");
     }
 
+    // ---- Tam yönetim (sunucudaki ajan) ----
+
+    public JSONObject screens() throws Exception { return request(server(), "/api/ekranlar", null, token()); }
+
+    public JSONObject screen(String id, JSONObject args) throws Exception {
+        JSONObject b = new JSONObject();
+        b.put("id", id);
+        b.put("args", args == null ? new JSONObject() : args);
+        return request(server(), "/api/ekran", b, token(), 300000);
+    }
+
+    /** İşlemi başlatır, iş kimliğini döndürür */
+    public String start(String op, JSONObject args) throws Exception {
+        JSONObject b = new JSONObject();
+        b.put("op", op);
+        b.put("args", args == null ? new JSONObject() : args);
+        return request(server(), "/api/islem", b, token()).getString("is");
+    }
+
+    public JSONObject job(String id, int from) throws Exception {
+        return request(server(), "/api/is?id=" + java.net.URLEncoder.encode(id, "UTF-8") + "&from=" + from, null, token());
+    }
+
     private static JSONObject request(String base, String path, JSONObject body, String token) throws Exception {
+        return request(base, path, body, token, 120000);
+    }
+
+    private static JSONObject request(String base, String path, JSONObject body, String token, int readTimeout) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(base + path).openConnection();
         c.setConnectTimeout(15000);
-        c.setReadTimeout(120000);
+        c.setReadTimeout(readTimeout);
         c.setRequestProperty("X-SP", "1");
         c.setRequestProperty("Accept", "application/json");
         if (!token.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + token);
