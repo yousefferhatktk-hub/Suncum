@@ -1,12 +1,12 @@
 {
-  "surum": "0.14.0",
-  "notlar": "Telefonu tek tuşla bağlama: Telefondan yönetim > \"Telefonu bağla\" düğmesine basın, çıkan QR kodu telefon kamerasıyla okutun. Alan adı, e-posta, şifre gerekmez (adres sunucunun IP'sinden otomatik). SSL için e-posta artık zorunlu değil. Android uygulaması 1.1.0: QR'dan otomatik bağlanır.",
-  "dosya": "surumler/SunucuPanel-Kurulum-0.14.0.exe",
-  "boyut": 5313352,
-  "sha256": "68d4ff61f91582cf9d667ed5ad058ba6557590efd06895e4c441eb0da3475418",
+  "surum": "0.15.0",
+  "notlar": "Telefondan tam yönetim: Android uygulamasında artık masaüstündeki tüm sekmeler var (siteler, dosyalar, veritabanı, yedek, komut, yapay zekâ asistanı, güncellemeler, güvenlik duvarı...). Güncelledikten sonra Telefondan yönetim > Güncelle'ye basın. Tehlikeli işlemler telefonun parmak izi/ekran kilidiyle onaylanır.",
+  "dosya": "surumler/SunucuPanel-Kurulum-0.15.0.exe",
+  "boyut": 5445333,
+  "sha256": "74f41a76f623f5c6a3e3add9c8233a7b45cd8233f9ad98a10cbea79f64620561",
   "android": {
-    "surum": "1.1.0",
+    "surum": "1.2.0",
     "dosya": "surumler/SunucuPaneli-Android.apk",
-    "sha256": "519ee7a7352028f16e1ee7306962f8bfa8dace2071205947bff954aeccf17da6"
+    "sha256": "db8c37e89d41b86e4fd6d992597419da2474ed4be838406d76626bf1620d9e2d"
   }
 }
