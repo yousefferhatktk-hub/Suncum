@@ -224,7 +224,8 @@ public class MainActivity extends Base {
         TextView title = text("Sunucu", 20, cFg, true);
         title.setTag("title");
         bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        refresh = button("Yenile", false);
+        refresh = button("↻", false);
+        refresh.setTextSize(20);
         bar.addView(refresh);
         Button more = button("⋮", false);
         LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(-2, -2);
@@ -273,7 +274,7 @@ public class MainActivity extends Base {
                 ui.post(() -> {
                     loading = false;
                     refresh.setEnabled(true);
-                    refresh.setText("Yenile");
+                    refresh.setText("↻");
                     if (content != null) render(d);
                     ui.postDelayed(auto, 60000);
                 });
@@ -287,7 +288,7 @@ public class MainActivity extends Base {
                 ui.post(() -> {
                     loading = false;
                     refresh.setEnabled(true);
-                    refresh.setText("Yenile");
+                    refresh.setText("↻");
                     Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
                     ui.postDelayed(auto, 60000);
                 });

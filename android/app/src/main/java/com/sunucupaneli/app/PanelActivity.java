@@ -78,7 +78,8 @@ public class PanelActivity extends Base {
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.START);
         bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        refresh = button("Yenile", false);
+        refresh = button("↻", false);
+        refresh.setTextSize(20);
         refresh.setOnClickListener(v -> load());
         bar.addView(refresh);
         root.addView(bar);
